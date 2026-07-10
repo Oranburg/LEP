@@ -114,7 +114,7 @@ The full five-element statement of what the program trains lawyers to do, under 
 <div class="start-here-cta">
 The Law and Entrepreneurship Program is operating at the Catholic University of America Columbus School of Law under founding Director Alexander Hoffarth. Seth Oranburg joins as Director on August 20, 2026, holding the title of Ordinary Professor of Law and Director of the Law and Entrepreneurship Program. The clinic is operating now; new program components (the Business Boot Camp, the Transactional Practicum, the formal cohort structure, the mentorship pairings) are scheduled for AY 2026-27 and AY 2027-28.
 <br><br>
-This site (oranburg.law/LEP) is the directors' personal working space for the program's intellectual identity. It is not a CUA-authorized communication; CUA-authorized program communications will appear on law.edu when the institutional process is complete. Until August 20, 2026 the incoming Director remains on the faculty of the University of New Hampshire Franklin Pierce School of Law.
+This site (entrepreneurship.oranburg.law/lep) is the directors' personal working space for the program's intellectual identity. It is not a CUA-authorized communication; CUA-authorized program communications will appear on law.edu when the institutional process is complete. Until August 20, 2026 the incoming Director remains on the faculty of the University of New Hampshire Franklin Pierce School of Law.
 </div>
 
 </section>

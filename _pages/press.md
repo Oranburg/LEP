@@ -35,7 +35,7 @@ For formal CUA Law press inquiries, contact the Columbus School of Law communica
 
 ## About this site
 
-This site (oranburg.law/LEP) is the personal working space of the program's directors. CUA-authorized program communications will appear on the CUA Law website at law.edu when the program is formally constituted through the standard institutional process for AY 2026-27. The clinic, the courses, and the degree credit are administered through CUA Law in the standard way.
+This site (entrepreneurship.oranburg.law/lep) is the personal working space of the program's directors. CUA-authorized program communications will appear on the CUA Law website at law.edu when the program is formally constituted through the standard institutional process for AY 2026-27. The clinic, the courses, and the degree credit are administered through CUA Law in the standard way.
 
 ## Approved short bios
 

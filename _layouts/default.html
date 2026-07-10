@@ -1,4 +1,4 @@
-% voice-check: skip
+{% comment %} voice-check: skip {% endcomment %}
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -60,7 +60,7 @@
     {{ content }}
   </main>
 
-  {%- assign og_ft_links = "Learn (students)::/for-students/,Teach (colleagues)::/teach/,Mentor and hire::/for-students/mentors/,Support (donors)::/support/,Partner (institutions)::/partner/,Year theme::/theme/,People::/people/,Events::/events/,Working papers::/working-papers/,About::/about/,oranburg.law::https://oranburg.law/" -%}
+  {%- capture og_ft_links -%}Learn (students)::{{ site.baseurl }}/for-students/,Teach (colleagues)::{{ site.baseurl }}/teach/,Mentor and hire::{{ site.baseurl }}/for-students/mentors/,Support (donors)::{{ site.baseurl }}/support/,Partner (institutions)::{{ site.baseurl }}/partner/,Year theme::{{ site.baseurl }}/theme/,People::{{ site.baseurl }}/people/,Events::{{ site.baseurl }}/events/,Working papers::{{ site.baseurl }}/working-papers/,About::{{ site.baseurl }}/about/,oranburg.law::https://oranburg.law/{%- endcapture -%}
   {%- assign og_ft_copy = "© " | append: site.time | date: "%Y" | append: " Seth C. Oranburg. Code under MIT license. Writing under CC BY 4.0 unless otherwise noted. This is a personal scholarly working space and does not represent the Catholic University of America or any other institution." -%}
   {% include og-footer.html links=og_ft_links copyright=og_ft_copy %}
 

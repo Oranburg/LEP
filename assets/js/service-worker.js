@@ -1,20 +1,19 @@
+---
+layout: null
+---
 // Service Worker for LEP website
 // Enables offline navigation and caches critical resources
 
 const CACHE_NAME = 'lep-v1';
 const URLS_TO_CACHE = [
-  '/',
-  '/LEP/',
-  '/LEP/for-students/',
-  '/LEP/people/',
-  '/LEP/events/',
-  '/LEP/lineage/',
-  '/LEP/about/',
-  '/assets/css/main.css',
-  '/LEP/assets/css/main.css',
-  '/assets/js/site-enhanced.js',
-  '/LEP/assets/js/site-enhanced.js',
-  '/index.html',
+  '{{ site.baseurl }}/',
+  '{{ site.baseurl }}/for-students/',
+  '{{ site.baseurl }}/people/',
+  '{{ site.baseurl }}/events/',
+  '{{ site.baseurl }}/lineage/',
+  '{{ site.baseurl }}/about/',
+  '{{ site.baseurl }}/assets/css/main.css',
+  '{{ site.baseurl }}/assets/js/site-enhanced.js',
 ];
 
 // Install service worker and cache resources
@@ -73,7 +72,7 @@ self.addEventListener('fetch', event => {
       }).catch(() => {
         // Fall back to cache if network fails
         return caches.match(request).then(response => {
-          return response || caches.match('/offline.html');
+          return response || caches.match('{{ site.baseurl }}/offline.html');
         });
       })
     );
@@ -97,7 +96,7 @@ self.addEventListener('fetch', event => {
         }).catch(() => {
           // Return a placeholder for failed images
           if (request.destination === 'image') {
-            return caches.match('/assets/images/placeholder.png');
+            return caches.match('{{ site.baseurl }}/assets/images/placeholder.png');
           }
         });
       })
