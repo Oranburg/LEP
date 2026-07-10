@@ -2,15 +2,11 @@
 
 Working space for the intellectual identity of the Law and Entrepreneurship Program (LEP) at the Catholic University of America Columbus School of Law, directed by Alexander Hoffarth with Seth Oranburg as Co-Director (on campus effective August 20, 2026). This repository contains the program's intellectual identity in development. It is not a CUA-authorized site, and nothing on it constitutes a CUA-authorized communication.
 
-## Current status (2026-07-09): this site is not live anywhere
+## Current status (2026-07-10): live, as an interim deploy
 
-**This repo is not currently reachable at any public URL.** GitHub's Pages API reports this repo as successfully built and registered at `https://oranburg.law/LEP/`, but that path 404s in a browser, served by the *unrelated* `oranburg.github.io` site's own 404 page. The `oranburg.law` domain is proxied through Cloudflare and currently routes to a different repo entirely (the personal hub site), which has no knowledge of this one. There is no bug in this repo's Jekyll build itself; the problem is purely in domain routing, upstream of this codebase. Confirmed 2026-07-09 via the GitHub Pages API, DNS lookups on two independent resolvers, and a live browser check.
+Deployed at https://entrepreneurship.oranburg.law/lep/, served by a dedicated Cloudflare Worker (Static Assets) bound to that hostname via a `/lep*` zone route. The rest of `entrepreneurship.oranburg.law` is a separate Cloudflare Pages project (`aotv`, Seth's standalone "Architects of the Void" essay) and is untouched by this deploy.
 
-**If you're looking for `entrepreneurship.oranburg.law`: that hostname is currently live, but it serves a different, unrelated repository** ([Oranburg/aotv](https://github.com/Oranburg/aotv), Seth's standalone "Architects of the Void" essay), not this one. This repo has no deployed presence at that hostname today.
-
-**The plan going forward** (tracked in [#15](https://github.com/Oranburg/LEP/issues/15) and [`docs/rebuild-plan.md`](docs/rebuild-plan.md), not yet started): rebuild this site on Astro, the same platform every other Oranburg property already uses, fold the AotV essay in as this site's flagship entry, and deploy the combined site to Cloudflare Workers at `entrepreneurship.oranburg.law`. Until that migration ships, this Jekyll build has no live public URL at all, and `entrepreneurship.oranburg.law` continues to mean AotV, not LEP.
-
-Local Jekyll development instructions below still work; there is simply nowhere public this build currently deploys to.
+**This is an interim fix, not the final architecture.** A 2026-07-09 audit found this repo had no live deployment anywhere: `oranburg.law/LEP/` 404s (served by an unrelated site), and `entrepreneurship.oranburg.law` served only `aotv`. That gap is now closed for the current Jekyll build, but the plan tracked in [#15](https://github.com/Oranburg/LEP/issues/15) and [`docs/rebuild-plan.md`](docs/rebuild-plan.md) remains: rebuild this site on Astro, the platform every other Oranburg property already uses, fold the AotV essay in as this site's flagship entry, and move the full `entrepreneurship.oranburg.law` domain (not just `/lep`) to the rebuilt site, retiring both this Jekyll build and the standalone `aotv` Pages project. See `docs/site-audit-2026-07-09.md` for the full audit this plan responds to.
 
 ## Local development
 
@@ -19,7 +15,11 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Site runs at http://localhost:4000/LEP/.
+Site runs at http://localhost:4000/lep/.
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the Jekyll site and deploys it with `wrangler` to the `lep` Worker (config in `wrangler.toml`). This requires a `CLOUDFLARE_API_TOKEN` repository secret (Settings → Secrets and variables → Actions → New repository secret) scoped to Workers Scripts: Edit for the account. The zone-level route (`entrepreneurship.oranburg.law/lep*` → the `lep` Worker) is configured separately at the Cloudflare dashboard/API level, not by this workflow.
 
 ## Accessibility
 

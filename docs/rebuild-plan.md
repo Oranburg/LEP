@@ -2,6 +2,8 @@
 
 Status: planned, not yet started. Tracked in [#15 Build the public LEP site (Astro)](https://github.com/Oranburg/LEP/issues/15) and its linked sub-issues on the LEP Roadmap project.
 
+**Update, 2026-07-10:** the deploy gap described below is now closed as an interim fix, not by this plan. The current Jekyll build is live at `entrepreneurship.oranburg.law/lep` via a dedicated Cloudflare Worker (Static Assets) on a `/lep*` zone route, deployed by `.github/workflows/deploy.yml`. This plan's domain cutover (below) still applies: it would take over the full `entrepreneurship.oranburg.law` domain, retiring both this interim `/lep` route and the standalone `aotv` Pages project.
+
 ## Why
 
 A live audit (2026-07-09) found this site is not actually reachable at its intended domain: `oranburg.law`'s DNS is proxied through Cloudflare and currently serves a different property (the `oranburg` Worker, the personal hub site), which has no route for a `/LEP` path or any knowledge of this repo's separate GitHub Pages build. GitHub's own Pages API reports this repo as successfully built and registered at `https://oranburg.law/LEP/`, but that URL 404s in a browser, served by the *other* site's own 404 page. Confirmed via `gh api repos/Oranburg/LEP/pages`, DNS lookups on 1.1.1.1 and 8.8.8.8, and a live browser check.

@@ -1,3 +1,6 @@
+---
+layout: null
+---
 // ============================================================================
 // Enhanced Site JavaScript
 // Theme toggle, navigation, back-to-top, reading progress, scroll-reveal, search
@@ -122,11 +125,11 @@ function handleArticleKey(event, element) {
   if (!bar) return;
 
   // Only show on content pages (not homepage)
-  const isHomepage = window.location.pathname.replace(/\/$/, '') === 
-    (document.querySelector('link[rel="canonical"]') && '') || 
-    window.location.pathname === '/' || 
-    window.location.pathname === '/LEP/' ||
-    window.location.pathname === '/LEP';
+  const isHomepage = window.location.pathname.replace(/\/$/, '') ===
+    (document.querySelector('link[rel="canonical"]') && '') ||
+    window.location.pathname === '/' ||
+    window.location.pathname === '{{ site.baseurl }}/' ||
+    window.location.pathname === '{{ site.baseurl }}';
 
   function updateProgress() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -233,9 +236,7 @@ function handleArticleKey(event, element) {
     const baseUrl = document.querySelector('link[rel="canonical"]')
       ? new URL(document.querySelector('link[rel="canonical"]').href).pathname.replace(/[^/]*$/, '')
       : '/';
-    // Determine site base (handles /LEP/ prefix on GitHub Pages)
-    const siteBase = document.documentElement.dataset.siteBase ||
-      (window.location.pathname.startsWith('/LEP') ? '/LEP' : '');
+    const siteBase = '{{ site.baseurl }}';
     return fetch(siteBase + '/search.json')
       .then(r => r.json())
       .then(data => { searchData = data; return data; })
@@ -345,4 +346,4 @@ window.addEventListener('afterprint', () => {
 
 // ========== Console Message ==========
 console.log('%cLEP — Law and Entrepreneurship Program', 'font-size: 1.5rem; font-weight: bold; color: #6DACDE;');
-console.log('For more information, visit: https://oranburg.law/LEP');
+console.log('For more information, visit: {{ site.url }}{{ site.baseurl }}');

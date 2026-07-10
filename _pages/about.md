@@ -10,7 +10,7 @@ This is the personal working space of the directors of the Law and Entrepreneurs
 
 The site exists for two purposes. First, to give collaborators, prospective students, and current students a single place to read what the program is, what it does, and what it is becoming. Second, to stage the intellectual identity of the program in public so that the doctrine, the curriculum, and the cohort design are visible as they develop.
 
-This site (oranburg.law/LEP) is not an official CUA program site. Nothing on it constitutes a CUA-authorized communication. CUA-authorized program communications will appear on the CUA Law website at law.edu when the program is formally constituted through the standard institutional process. The clinic, the courses, the degree credit, and the cohort structure are administered through CUA Law in the standard way.
+This site (entrepreneurship.oranburg.law/lep) is not an official CUA program site. Nothing on it constitutes a CUA-authorized communication. CUA-authorized program communications will appear on the CUA Law website at law.edu when the program is formally constituted through the standard institutional process. The clinic, the courses, the degree credit, and the cohort structure are administered through CUA Law in the standard way.
 
 ## Where to go from here
 
