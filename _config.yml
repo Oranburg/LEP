@@ -4,8 +4,8 @@ description: "Working space for the intellectual identity of the Law and Entrepr
 author:
   name: "Seth C. Oranburg"
   email: "seth.oranburg@gmail.com"
-url: "https://oranburg.law"
-baseurl: "/LEP"
+url: "https://entrepreneurship.oranburg.law"
+baseurl: "/lep"
 
 permalink: /:title/
 
@@ -35,7 +35,7 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-toc
-  - jekyll-tagging
+  - jekyll/tagging
 
 # Jekyll TOC configuration
 toc:
@@ -69,6 +69,8 @@ exclude:
   - README.md
   - LICENSE
   - IMPROVEMENTS_SUMMARY.md
+  - HANDOFF.md
+  - CLAUDE.md
   - _proposals
   - handouts
   - vendor

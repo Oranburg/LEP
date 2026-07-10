@@ -2,7 +2,7 @@
 
 Working space for the intellectual identity of the Law and Entrepreneurship Program (LEP) at the Catholic University of America Columbus School of Law, directed by Seth Oranburg (effective August 20, 2026) with founding Director Alexander Hoffarth. This repository contains the program's intellectual identity in development. It is not a CUA-authorized site, and nothing on it constitutes a CUA-authorized communication.
 
-Deployed at https://oranburg.law/LEP/.
+Deployed at https://entrepreneurship.oranburg.law/lep/, served by a dedicated Cloudflare Worker (Static Assets) bound to that hostname via a `/lep*` zone route. The rest of `entrepreneurship.oranburg.law` is a separate Cloudflare Pages project (`aotv`) and is untouched by this deploy.
 
 ## Local development
 
@@ -11,7 +11,11 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Site runs at http://localhost:4000/LEP/.
+Site runs at http://localhost:4000/lep/.
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the Jekyll site and deploys it with `wrangler` to the `lep` Worker (config in `wrangler.toml`). This requires a `CLOUDFLARE_API_TOKEN` repository secret (Settings → Secrets and variables → Actions → New repository secret) scoped to Workers Scripts: Edit for the account. The zone-level route (`entrepreneurship.oranburg.law/lep*` → the `lep` Worker) is configured separately at the Cloudflare dashboard/API level, not by this workflow.
 
 ## Accessibility
 
