@@ -2,5 +2,10 @@ name = "lep"
 compatibility_date = "2026-06-01"
 
 [assets]
-directory = "./_site"
+# The Worker is reached via a zone route matching entrepreneurship.oranburg.law/lep*,
+# which does not strip the /lep prefix -- every request arrives with it. Jekyll's
+# baseurl only changes generated links, not _site/'s physical layout, so the build
+# output is staged under dist/lep/ (see .github/workflows/deploy.yml) to match what
+# the Worker actually receives on the wire.
+directory = "./dist"
 not_found_handling = "404-page"

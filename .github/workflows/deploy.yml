@@ -22,6 +22,15 @@ jobs:
       - name: Build site
         run: bundle exec jekyll build
 
+      - name: Stage build under /lep to match the zone route
+        # The Worker is reached via entrepreneurship.oranburg.law/lep*, which does not
+        # strip the /lep prefix, but _site/ is laid out at its own root (baseurl only
+        # affects generated links, not physical output). Nest it under dist/lep/ so the
+        # asset manifest's paths match what the Worker actually receives on the wire.
+        run: |
+          mkdir -p dist/lep
+          cp -r _site/. dist/lep/
+
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
