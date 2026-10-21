@@ -1,8 +1,12 @@
 # LEP
 
-Working space for the intellectual identity of the Law and Entrepreneurship Program (LEP) at the Catholic University of America Columbus School of Law, directed by Seth Oranburg (effective August 20, 2026) with founding Director Alexander Hoffarth. This repository contains the program's intellectual identity in development. It is not a CUA-authorized site, and nothing on it constitutes a CUA-authorized communication.
+Working space for the intellectual identity of the Law and Entrepreneurship Program (LEP) at the Catholic University of America Columbus School of Law, directed by Alexander Hoffarth with Seth Oranburg as Co-Director (on campus effective August 20, 2026). This repository contains the program's intellectual identity in development. It is not a CUA-authorized site, and nothing on it constitutes a CUA-authorized communication.
 
-Deployed at https://entrepreneurship.oranburg.law/lep/, served by a dedicated Cloudflare Worker (Static Assets) bound to that hostname via a `/lep*` zone route. The rest of `entrepreneurship.oranburg.law` is a separate Cloudflare Pages project (`aotv`) and is untouched by this deploy.
+## Current status (2026-07-10): live, as an interim deploy
+
+Deployed at https://entrepreneurship.oranburg.law/lep/, served by a dedicated Cloudflare Worker (Static Assets) bound to that hostname via a `/lep*` zone route. The rest of `entrepreneurship.oranburg.law` is a separate Cloudflare Pages project (`aotv`, Seth's standalone "Architects of the Void" essay) and is untouched by this deploy.
+
+**This is an interim fix, not the final architecture.** A 2026-07-09 audit found this repo had no live deployment anywhere: `oranburg.law/LEP/` 404s (served by an unrelated site), and `entrepreneurship.oranburg.law` served only `aotv`. That gap is now closed for the current Jekyll build, but the plan tracked in [#15](https://github.com/Oranburg/LEP/issues/15) and [`docs/rebuild-plan.md`](docs/rebuild-plan.md) remains: rebuild this site on Astro, the platform every other Oranburg property already uses, fold the AotV essay in as this site's flagship entry, and move the full `entrepreneurship.oranburg.law` domain (not just `/lep`) to the rebuilt site, retiring both this Jekyll build and the standalone `aotv` Pages project. See `docs/site-audit-2026-07-09.md` for the full audit this plan responds to.
 
 ## Local development
 

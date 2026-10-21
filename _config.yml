@@ -71,6 +71,7 @@ exclude:
   - IMPROVEMENTS_SUMMARY.md
   - HANDOFF.md
   - CLAUDE.md
+  - docs
   - _proposals
   - handouts
   - vendor
